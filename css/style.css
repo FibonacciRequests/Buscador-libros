@@ -1,0 +1,391 @@
+/*
+    El selector * afecta a todos los elementos
+    HTML.
+    box-sizing: border-box hace que el 
+    padding y el borde estén incluidos
+    dentro del ancho/alto del elemento
+
+*/
+
+*{
+    box-sizing: border-box;
+}
+
+/*
+    Estilos generales del documento
+*/
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/*======================================
+    HEADER
+=========================================
+*/
+
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/*
+    Titulo Principal
+*/
+
+header h1 {
+    margin: 0 0 15px 0;
+}
+
+/* ===================================
+    NAV
+======================================
+
+contiene los enlaces de navegacion
+*/
+
+nav {
+    display: flex;
+
+    /*Centra los enlaces horizontalmente*/
+    justify-content: center;
+
+    /* Espacio entre los enlaces*/
+    gap: 25px;
+}
+
+
+/* Estilos de los enlaces del menú
+*/
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Cuando el usuario coloca el mouse sobre un enlace
+*/
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* ======================================
+    MAIN
+   =======================================
+*/
+
+/* main contiene el contenido principal de la página
+*/
+
+main {
+    width: 90%;
+    max-width: 1100px;
+
+    /* margin: auto centra el contenido horizontalmente
+    */
+    margin: 30px auto;
+}
+
+/* 
+=======================================
+    Cada section representa una seccion de contenido
+=======================================
+
+*/
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+
+    /*Borders redondeados*/
+    border-radius: 10px;
+
+    /* Sombra alrededor de la sección
+    */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+/* Titulos de las secciones
+*/
+
+section h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+
+/* =========================================================
+   FORMULARIO DE BÚSQUEDA
+   ========================================================= 
+
+   El formulario contiene el campo de 
+   búsqueda y el boton
+*/
+
+#search-form {
+    display: flex;
+
+    /*
+    Permite que los elementos puedan
+    adaptarse cuando haya poco espacio
+    */
+
+    gap: 10px;
+
+    justify-content: center;
+}
+
+/* =========================================================
+   INPUT
+   ========================================================= */
+
+#search-input{
+    flex: 1;
+
+    max-width: 600px;
+
+    padding: 12px 15px;
+
+    font-size: 16px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 6px;
+
+    outline: none;
+}
+
+/*
+   Cuando el usuario hace clic dentro del input.
+*/
+
+#search-input:focus {
+    border-color: #2c3e50;
+}
+
+/* =========================================================
+   BOTÓN
+   ========================================================= */
+
+#search-form button {
+    padding: 12 px 20px;
+
+    font-size: 16px;
+
+    background-color: #2c3e50;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+}
+
+/*
+   Efecto cuando el mouse pasa sobre el botón.
+*/
+
+#search-form button:hover {
+    background-color: #1a252f;
+}
+
+
+/* =========================================================
+   RESULTADOS
+   ========================================================= 
+   
+   #results es el contenedor donde JavaScript
+   colocará los libros encontrados.
+   */
+
+#results {
+    display: grid;
+
+
+    /*
+       Crea columnas automáticamente dependiendo
+       del espacio disponible.
+    */
+
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+
+    gap: 20px;
+
+}
+
+/* =========================================================
+   TARJETA DE LIBRO
+   ========================================================= 
+
+
+   Esta clase será utilizada posteriormente
+   desde JavaScript para cada libro. */
+
+.book-card {
+    background-color: white;
+
+    border: 1px solid #ddd;
+
+    border-radius: 8px;
+
+    padding: 15px;
+
+    text-align: center;
+
+
+    transition: transform 0.2s ease;
+}   
+
+/*
+   Efecto cuando colocamos el mouse
+   sobre una tarjeta.
+*/
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+/* =========================================================
+   PORTADA DEL LIBRO
+   ========================================================= 
+   imagen de la portada
+   */
+
+
+.book-card img {
+    width: 150 px;
+
+    height: 220px;
+
+    /*
+    Mantiene la proporción de la imagen
+    sin deformarla
+    */
+
+    object-fit: cover;
+
+    border-radius: 5px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================================
+   TÍTULO DEL LIBRO
+   ========================================================= */
+
+.book-card h3 {
+    margin: 10px 0;
+
+    font-size: 18px;
+}
+
+/* =========================================================
+   INFORMACIÓN DEL LIBRO
+   ========================================================= */
+
+.book-card p {
+    margin: 5px 0;
+
+    color: #666;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= 
+   pie de página
+   */
+
+footer {
+    background-color: #2c3e50;
+
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+
+    margin-top: 30px;
+}
+
+/* =========================================================
+   DISEÑO RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    /* Reducimos el ancho del contenido
+    */
+
+    main {
+        width: 95%;
+    }
+
+      /*
+       El formulario cambia de horizontal
+       a vertical.
+    */
+
+    #search-form {
+        flex-direction: column;
+
+    }
+
+      /*
+       El input ocupa todo el ancho disponible.
+    */
+
+    #search-input {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    /*
+       El botón también ocupa todo el ancho.
+    */
+
+    #search-form button {
+        width: 100%;
+    }
+
+    /*
+       El menú de navegación también se adapta.
+    */
+
+    nav {
+        flex-direction: column;
+
+        gap: 10px;
+    }
+
+    /*
+       Reducimos un poco el espacio interno
+       de las secciones en celulares.
+    */
+
+    section {
+        padding: 15px;
+    }
+}
+
+
+
+
+
+
